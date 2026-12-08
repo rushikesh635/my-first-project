@@ -1,0 +1,23 @@
+﻿name: First C++ Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check GCC version
+        run: g++ --version
+
+      - name: Build C++ program
+        run: g++ hello.cpp -o hello
+
+      - name: Run C++ program
+        run: ./hello
