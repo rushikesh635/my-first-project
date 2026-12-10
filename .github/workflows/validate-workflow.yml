@@ -11,7 +11,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate HTML file
-        run: test -f index.html
+        run: test -f .github/workflows/index.html
 
       - name: Validate JS file
         run: test -f script.js
