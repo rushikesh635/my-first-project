@@ -1,0 +1,19 @@
+
+name: third-workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  manual-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome
+        run: echo "Welcome to manual workflow"
+
+      - name: Build
+        run: echo "Manual workflow is running"
+
+      - name: Finish
+        run: echo "Workflow completed successfully"
