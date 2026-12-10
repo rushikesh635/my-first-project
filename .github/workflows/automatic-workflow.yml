@@ -1,0 +1,21 @@
+
+name: automatic-workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  automatic-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome
+        run: echo "Welcome to automatic workflow"
+
+      - name: Build
+        run: echo "Automatic build is running"
+
+      - name: Success
+        run: echo "Automatic workflow completed successfully"
