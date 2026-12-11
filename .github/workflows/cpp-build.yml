@@ -1,0 +1,37 @@
+
+name: C++ Build and Test
+
+on:
+  push:
+    branches:
+      - main
+      - feature/ci-cd-practice
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  cpp-build:
+    name: Compile and Run C++ Program
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install G++ Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
+
+      - name: Check Compiler Version
+        run: g++ --version
+
+      - name: Compile C++ Code
+        run: g++ hello.cpp -o hello
+
+      - name: Run C++ Program
+        run: ./hello

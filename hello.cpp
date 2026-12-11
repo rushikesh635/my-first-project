@@ -2,14 +2,9 @@
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    cout << "Hello Developer A!" << endl;
-    cout << "Hello Developer B!" << endl;
-    cout << "My first GitHub project." << endl;
-    cout << "Learning Git and GitHub!" << endl;
-    cout << "Learning Git Branching!" << endl;
-    cout << "Learning Pull Request Process!" << endl;
+int main() {
+    cout << "Hello from CI/CD Pipeline!" << endl;
+    cout << "My first automated build is successful!" << endl;
 
     return 0;
 }
