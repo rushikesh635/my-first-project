@@ -1,0 +1,30 @@
+name: C++ Automated Testing
+
+on:
+  push:
+    branches:
+      - main
+      - feature/automated-testing
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  automated-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install G++
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Build Calculator Tests
+        run: g++ test_calculator.cpp -o test_calculator
+
+      - name: Run Calculator Tests
+        run: ./test_calculator
